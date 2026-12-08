@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلى صاحبة قلبي غادة ♡</title>
+<style>
+:root{--pink:#d96c91;--soft:#fff0f5;--ink:#553746}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff7fa,#fce4ec);font-family:Tahoma,Arial,sans-serif;color:var(--ink);display:grid;place-items:center;padding:20px}
+.card{width:min(100%,560px);background:#fff;border:1px solid #f4d4df;border-radius:24px;padding:26px;box-shadow:0 14px 45px #a84b6c20}
+.tag{display:inline-block;background:#fce4ec;color:#a64268;border-radius:30px;padding:7px 13px;font-size:13px}
+h1{text-align:center;color:var(--pink);font-size:clamp(25px,6vw,34px);margin:18px 0 10px}
+.subtitle{text-align:center;color:#98717f;margin:0 0 20px}
+.art{height:145px;border-radius:18px;background:linear-gradient(135deg,#f7b8cc,#fce8ef);display:grid;place-items:center;font-size:64px;margin:18px 0}
+.progress{display:flex;justify-content:space-between;color:#98717f;font-size:13px;margin:16px 0}
+h2{font-size:20px;line-height:1.7;margin:12px 0}
+.option{display:block;width:100%;text-align:right;border:1px solid #efd5df;background:#fff;border-radius:14px;padding:14px 16px;margin:10px 0;font:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.option:hover,.option.selected{border-color:var(--pink);background:#fff2f6}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+button.primary,button.secondary{border:0;border-radius:12px;padding:12px 20px;font:inherit;cursor:pointer}
+.primary{background:var(--pink);color:#fff}.secondary{background:#f8e8ee;color:#78485c}
+button:disabled{opacity:.45;cursor:not-allowed}
+.letter{line-height:2.1;font-size:17px;background:#fff8fa;border:1px solid #f5dce5;border-radius:16px;padding:18px;margin:15px 0;white-space:pre-line}
+.letter strong{color:#b64f76}
+.center{text-align:center}.hidden{display:none}
+footer{text-align:center;color:#b58a9a;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="tag">إلى أميرتي ♡</span>
+  <h1>إلى صاحبة قلبي غادة 💗</h1>
+  <p class="subtitle">أجيبي عن الأسئلة، ثم افتحي رسالتكِ في النهاية.</p>
+  <div class="art" aria-hidden="true">💌🌷</div>
+  <section id="quiz">
+    <div class="progress"><span id="counter">السؤال 1 من 5</span><span id="answered">0/5</span></div>
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <div class="actions">
+      <button class="secondary" id="back" disabled>السابق</button>
+      <button class="primary" id="next" disabled>التالي ♡</button>
+    </div>
+  </section>
+  <section id="result" class="hidden">
+    <p class="center"><span class="tag">اكتملت الإجابات ♡</span></p>
+    <h2 class="center" style="color:var(--pink)">رسالة حب إليكِ</h2>
+    <div class="art" aria-hidden="true">🌹💌</div>
+    <div class="letter"><strong>إلى حبيبتي، إلى أجمل أقداري...</strong>
+
+لو خُيّرت من جديد، في كل حياة، وفي كل عالم، لاخترت أن أبحث عنكِ مرة أخرى.
+
+أنتِ لستِ مجرد شخص أحببته، بل أنتِ الفكرة الجميلة التي ترافق أيامي، والاسم الذي يحب قلبي ترديده، والحلم الذي أتمنى أن أعيش تفاصيله معكِ.
+
+لا أريد معكِ اللحظات الجميلة فقط، بل أريد حتى الأيام العادية، والأحاديث التي لا تنتهي، والصمت الذي لا نشعر فيه بالحاجة إلى الكلام.
+
+أريدكِ في تفاصيل حياتي الصغيرة قبل الكبيرة، اليوم وغداً، وفي كل غد يأتي بعده.
+
+<strong>أحبكِ حباً لا تكفيه الرسائل، ولا تصفه الكلمات، ولا تحدّه المسافات.</strong>
+
+أحبكِ حباً لا تصفه الكلمات
+مع حبي ادم 🥹🩵</div>
+    <div class="actions">
+      <button class="secondary" id="restart">إعادة الاختبار ↻</button>
+      <button class="primary" id="copy">نسخ الرسالة</button>
+    </div>
+  </section>
+  <footer>صُنعت بحب ♡</footer>
+</main>
+<script>
+const questions=[
+ {q:"لو كان حبنا مكاناً، فأين تتمنين أن يكون؟",a:["منزل صغير بجانب البحر 🌊","باريس تحت ضوء النجوم 🌙","حديقة هادئة مليئة بالورود 🌷","أي مكان، ما دمنا معاً ❤️"]},
+ {q:"ما أكثر شيء تحبينه في علاقتنا؟",a:["أحاديثنا الطويلة","أننا نفهم بعضنا دون كلام","لحظاتنا المضحكة والعفوية","الشعور بالأمان والحب"]},
+ {q:"لو استطعت أن أهديك شيئاً واحداً إلى الأبد، ماذا تختارين؟",a:["اهتمامي بكِ","وفائي لكِ","كلماتي الجميلة","قلبي بكل ما فيه ❤️"]},
+ {q:"متى تشتاقين إليّ أكثر؟",a:["قبل النوم","عندما يذكّرني شيء بك","عندما يحدث لي شيء جميل","بصراحة، طوال الوقت"]},
+ {q:"ماذا ستفعلين لو كتبت لك ألف رسالة حب؟",a:["سأقرأ كل واحدة منها","سأحتفظ بها إلى الأبد","سأكتب لك ألف رسالة بالمقابل","سأطلب منك رسالة أخرى فقط 🥹"]}
+];
+let step=0,answers={};
+const $=id=>document.getElementById(id);
+function render(){
+ $("counter").textContent=`السؤال ${step+1} من ${questions.length}`;
+ $("answered").textContent=`${Object.keys(answers).length}/${questions.length}`;
+ $("question").textContent=questions[step].q;
+ $("options").innerHTML="";
+ questions[step].a.forEach((a,i)=>{
+  const b=document.createElement("button");b.className="option"+(answers[step]===i?" selected":"");b.textContent=a;
+  b.onclick=()=>{answers[step]=i;render();};$("options").appendChild(b);
+ });
+ $("back").disabled=step===0;$("next").disabled=answers[step]===undefined;
+ $("next").textContent=step===questions.length-1?"افتحي رسالتي 💌":"التالي ♡";
+}
+$("back").onclick=()=>{if(step>0){step--;render();}};
+$("next").onclick=()=>{if(answers[step]===undefined)return;if(step<questions.length-1){step++;render();}else{$("quiz").classList.add("hidden");$("result").classList.remove("hidden");}};
+$("restart").onclick=()=>{step=0;answers={};$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();};
+$("copy").onclick=async()=>{
+ const msg="إلى حبيبتي، إلى أجمل أقداري...\n\nلو خُيّرت من جديد، في كل حياة، وفي كل عالم، لاخترت أن أبحث عنكِ مرة أخرى.\n\nأنتِ لستِ مجرد شخص أحببته، بل أنتِ الفكرة الجميلة التي ترافق أيامي، والاسم الذي يحب قلبي ترديده، والحلم الذي أتمنى أن أعيش تفاصيله معكِ.\n\nلا أريد معكِ اللحظات الجميلة فقط، بل أريد حتى الأيام العادية، والأحاديث التي لا تنتهي، والصمت الذي لا نشعر فيه بالحاجة إلى الكلام.\n\nأريدكِ في تفاصيل حياتي الصغيرة قبل الكبيرة، اليوم وغداً، وفي كل غد يأتي بعده.\n\nأحبكِ حباً لا تكفيه الرسائل، ولا تصفه الكلمات، ولا تحدّه المسافات.\n\nأحبكِ حباً لا تصفه الكلمات\nمع حبي ادم 🥹🩵";
+ try{await navigator.clipboard.writeText(msg);$("copy").textContent="تم نسخ الرسالة ✓";}
+ catch(e){$("copy").textContent="تعذّر النسخ من هذا المتصفح";}
+};
+render();
+</script>
+</body>
+</html>
